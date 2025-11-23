@@ -6,4 +6,4 @@ class CustomUser(AbstractUser):
     pass
 
     def __str__(self):
-        return self.first_name
+        return self.username

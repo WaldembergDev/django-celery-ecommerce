@@ -1,3 +1,5 @@
 .venv
 venv
 *sqlite3
+celerybeat-schedule
+.env

@@ -39,7 +39,9 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'produtos',
     'loja',
-    'core'
+    'core',
+    'django_celery_beat',
+    'django_celery_results'
 ]
 
 MIDDLEWARE = [
@@ -130,8 +132,27 @@ AUTH_USER_MODEL = 'core.CustomUser'
 
 # configurações do celery
 CELERY_BROKER_URL = 'redis://localhost:6379/0'
-CELERY_RESULT_BACKEND = 'redis://127.0.0.1:6379/0' 
+CELERY_RESULT_BACKEND = 'django-db' 
 CELERY_ACCEPT_CONTENT = ['json']  
 CELERY_TASK_SERIALIZER = 'json'   
 CELERY_RESULT_SERIALIZER = 'json' 
 CELERY_TIMEZONE = 'America/Sao_Paulo'
+
+# -- configurações de e-mail
+# configuração para desenvolvimento
+# EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# configuração para produção
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+# configurações gerais
+from decouple import config
+
+EMAIL_HOST = config('EMAIL_HOST') 
+EMAIL_PORT = config('EMAIL_PORT', cast=int)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', cast=bool)
+EMAIL_HOST_USER = config('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
+DEFAULT_FROM_EMAIL = 'noreply@seu_dominio.com'
+
+# configurações do celery beat scheduler
+# essa configuração é para dizer de onde serão verificados os agendamentos, neste caso, do banco de dados
+# CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler' 
