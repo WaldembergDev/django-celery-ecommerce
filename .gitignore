@@ -3,4 +3,4 @@ venv
 *sqlite3
 celerybeat-schedule
 .env
-*.pyc
+__pycache__/
